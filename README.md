@@ -1,8 +1,24 @@
 # 🚀 Team Task Manager (Full-Stack MERN App)
 
-A **production-ready project management web application** built using the MERN stack (MongoDB, Express, React, Node.js) with a modern UI powered by Tailwind CSS.
+A **production-ready project management web application** built using the MERN stack (**MongoDB, Express.js, React.js, Node.js**) with a modern and responsive UI powered by **Tailwind CSS**.
 
-This application allows teams to **create projects, assign tasks, track progress, and collaborate efficiently** with role-based access control.
+This application enables teams to **create projects, assign tasks, track progress, and collaborate efficiently** through role-based access control and real-time task management.
+
+---
+
+# 🌐 Live Demo
+
+### 🔗 Live Application
+
+https://team-task-manager-frontend-72wz.onrender.com
+
+### ⚙️ Backend API
+
+https://team-task-manager-1-m8gz.onrender.com
+
+### 📂 GitHub Repository
+
+https://github.com/vanshikagulati/Team-Task-Manager
 
 ---
 
@@ -10,9 +26,10 @@ This application allows teams to **create projects, assign tasks, track progress
 
 ## 🔐 Authentication & Security
 
-* JWT-based authentication (Login / Signup)
-* Secure password hashing using bcrypt
-* Protected routes with middleware
+* JWT-based Authentication (Login / Signup)
+* Secure Password Hashing using bcryptjs
+* Protected Routes with Middleware
+* Token-Based Authorization
 
 ---
 
@@ -20,57 +37,69 @@ This application allows teams to **create projects, assign tasks, track progress
 
 ### Admin
 
-* Create & manage projects
-* Assign tasks to team members
-* Update & delete tasks
-* View all project analytics
+* Create & Manage Projects
+* Assign Tasks to Team Members
+* Update & Delete Tasks
+* View Project Analytics
+* Monitor Team Progress
 
 ### Member
 
-* View assigned projects
-* Update task status
-* Track personal progress
+* View Assigned Projects
+* Update Task Status
+* Track Personal Progress
+* Manage Assigned Work
 
 ---
 
-## 📊 Dashboard (Real-Time Insights)
+## 📊 Dashboard & Analytics
 
-* Total tasks overview
-* Completed / Pending / In Progress
-* Overdue task tracking
-* Recent activity feed
+* Total Tasks Overview
+* Completed Tasks Tracking
+* Pending Tasks Monitoring
+* In Progress Task Statistics
+* Overdue Task Detection
+* Recent Activity Feed
 
 ---
 
 ## 📁 Project Management
 
-* Create, update, delete projects
-* Add/remove team members
-* View project-wise task distribution
+* Create Projects
+* Update Project Details
+* Delete Projects
+* Add Team Members
+* Remove Team Members
+* Project-wise Task Organization
 
 ---
 
 ## ✅ Task Management
 
-* Create tasks within projects
-* Assign tasks to users
-* Set due dates
-* Update task status:
+* Create Tasks Within Projects
+* Assign Tasks to Users
+* Set Due Dates
+* Update Task Status
+* Delete Tasks
+* Track Task Progress
 
-  * Pending
-  * In Progress
-  * Completed
-* Overdue detection system
+### Supported Statuses
+
+* Pending
+* In Progress
+* Completed
 
 ---
 
 ## 🎯 Advanced Features
 
-* Task status tracking system
-* Overdue task highlighting
-* Clean REST API structure
-* Responsive modern UI
-* Modular backend architecture (MVC)
+* Role-Based Access Control
+* Task Status Tracking
+* Overdue Task Highlighting
+* RESTful API Architecture
+* Responsive UI Design
+* Modular MVC Backend Structure
+* Cloud Deployment Support
 
 ---
 
@@ -78,39 +107,54 @@ This application allows teams to **create projects, assign tasks, track progress
 
 ## Frontend
 
-* React (Vite)
-* Tailwind CSS v3
+* React.js (Vite)
+* Tailwind CSS
 * React Router DOM
 * Axios
 * React Hot Toast
-* Lucide Icons
+* Lucide React Icons
 
 ## Backend
 
 * Node.js
 * Express.js
-* MongoDB + Mongoose
+* MongoDB Atlas
+* Mongoose
 * JWT Authentication
 * bcryptjs
+* CORS
+* Morgan
+
+## Deployment
+
+* Render (Frontend)
+* Render (Backend)
+* MongoDB Atlas (Database)
 
 ---
 
 # 📂 Project Structure
 
-```
+```bash
 root/
- ├── backend/
- │   ├── controllers/
- │   ├── models/
- │   ├── routes/
- │   ├── middleware/
- │   └── server.js
- │
- ├── frontend/
- │   ├── src/
- │   ├── components/
- │   ├── pages/
- │   └── App.jsx
+│
+├── backend/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── components/
+│   ├── pages/
+│   ├── App.jsx
+│   └── package.json
+│
+└── README.md
 ```
 
 ---
@@ -119,14 +163,16 @@ root/
 
 ## 🔧 Backend Setup
 
+Install dependencies:
+
 ```bash
 cd backend
 npm install
 ```
 
-Create `.env` file:
+Create a `.env` file:
 
-```
+```env
 PORT=5000
 MONGO_URI=mongodb://localhost:27017/team_task_manager
 JWT_SECRET=your_secret_key
@@ -143,14 +189,16 @@ npm run dev
 
 ## 🎨 Frontend Setup
 
+Install dependencies:
+
 ```bash
 cd frontend
 npm install
 ```
 
-Create `.env` file:
+Create a `.env` file:
 
-```
+```env
 VITE_API_URL=http://localhost:5000/api
 ```
 
@@ -162,82 +210,120 @@ npm run dev
 
 ---
 
-# 🌐 Deployment (Railway)
+# 🌐 Deployment (Render)
 
-## 1️⃣ MongoDB
+## Backend Deployment
 
-* Create MongoDB service in Railway
-* Copy connection string
+### Root Directory
 
----
+```bash
+backend
+```
 
-## 2️⃣ Backend Deployment
+### Build Command
 
-* Set root directory: `/backend`
-* Add environment variables:
+```bash
+npm install
+```
 
-  * `MONGO_URI`
-  * `JWT_SECRET`
-  * `FRONTEND_URL`
-  * `PORT`
+### Start Command
 
----
+```bash
+npm start
+```
 
-## 3️⃣ Frontend Deployment
+### Environment Variables
 
-* Set root directory: `/frontend`
-* Add:
-
-  * `VITE_API_URL=https://your-backend-url/api`
-
----
-
-## ⚠️ Important
-
-Update backend `FRONTEND_URL` after frontend deployment to fix CORS.
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+FRONTEND_URL=https://team-task-manager-frontend-72wz.onrender.com
+```
 
 ---
 
-# 🎥 Demo Flow (For Evaluation)
+## Frontend Deployment
 
-1. User Login / Signup
-2. Admin creates project
-3. Assigns tasks to members
-4. Members update task status
-5. Dashboard reflects real-time progress
+### Root Directory
+
+```bash
+frontend
+```
+
+### Build Command
+
+```bash
+npm install && npm run build
+```
+
+### Publish Directory
+
+```bash
+dist
+```
+
+### Environment Variables
+
+```env
+VITE_API_URL=https://team-task-manager-1-m8gz.onrender.com/api
+```
+
+---
+
+# 🎥 Application Workflow
+
+1. User Registers / Logs In
+2. Admin Creates a Project
+3. Admin Adds Team Members
+4. Admin Creates Tasks
+5. Tasks Are Assigned to Members
+6. Members Update Task Status
+7. Dashboard Updates Progress Statistics
+8. Overdue Tasks Are Highlighted
 
 ---
 
 # 🧠 Learning Outcomes
 
-* Full-stack MERN architecture
-* REST API design
-* Role-based authentication
-* State management in React
-* Real-world project workflow implementation
+This project demonstrates:
+
+* Full-Stack MERN Development
+* REST API Design
+* JWT Authentication
+* Role-Based Authorization
+* MongoDB Database Design
+* React Component Architecture
+* State Management
+* Cloud Deployment
+* Real-World Project Workflow
 
 ---
 
 # 🚀 Future Enhancements
 
-* Task priority system (High/Medium/Low)
-* Comments & collaboration
-* File uploads
-* Notifications system
-* Charts & analytics dashboard
-* Calendar view
+* Task Priority Levels (High / Medium / Low)
+* Team Comments & Discussions
+* File Uploads & Attachments
+* Email Notifications
+* Real-Time Updates with Socket.io
+* Analytics Dashboard & Charts
+* Calendar View
+* Activity Logs
+* Team Performance Metrics
 
 ---
 
 # 👩‍💻 Author
 
-**Vanshika Gulati**
-Full-Stack Developer (MERN)
+### Vanshika Gulati
+
+Full-Stack MERN Developer
+
+* GitHub: https://github.com/vanshikagulati
+* Project Repository: https://github.com/vanshikagulati/Team-Task-Manager
 
 ---
 
 # ⭐ Conclusion
 
-This project simulates a **real-world team collaboration system**, similar to tools like Trello, Jira, or Asana, showcasing full-stack development, backend logic, and UI design skills.
-
----
+**Team Task Manager** simulates a real-world project collaboration platform similar to **Trello, Jira, and Asana**. It showcases full-stack MERN development, authentication, authorization, project management workflows, database integration, and modern UI/UX design while providing practical experience in building scalable web applications.
